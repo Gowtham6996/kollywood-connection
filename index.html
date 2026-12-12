@@ -1,55 +1,359 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kollywood Connection · Cinema Link Game</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kollywood Connection</title>
 <style>
-:root{--bg:#090b11;--panel:#141c29;--panel2:#1c293b;--line:#344258;--text:#f7f1e7;--muted:#aab4c3;--gold:#f4bd67;--teal:#70d6c5;--red:#ff817b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34405a 0,#111827 42%,#080a10 82%);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}.wrap{max-width:1240px;margin:auto;padding:22px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffe0a0,#d78a3e);display:grid;place-items:center;color:#17131a;font-size:24px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:850}.brand h1{font-size:18px;letter-spacing:1px;margin:3px 0}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:30px}.hero{text-align:center;padding:26px 0 19px}.hero h2{font:500 clamp(31px,5vw,52px)/1.05 Georgia,serif;margin:0;letter-spacing:-1px}.hero h2 em{color:var(--gold)}.hero p{font-size:13px;color:var(--muted);margin:10px 0}.setup{max-width:760px;margin:0 auto 20px;background:#151e2c;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.setup .txt{flex:1;min-width:190px}.setup strong{font-size:13px}.setup small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.setup input{flex:1;min-width:210px;background:#0c111b;border:1px solid #35435a;border-radius:10px;color:white;padding:11px}.btn{border:1px solid var(--line);background:#202b3d;color:var(--text);padding:11px 15px;border-radius:10px;font-weight:750;cursor:pointer}.btn.primary{background:var(--gold);color:#20180e;border-color:var(--gold)}.btn.quit{background:#482326;border-color:#9e4549;color:#ffe2df}.btn:disabled{opacity:.35;cursor:not-allowed}.arena{display:grid;grid-template-columns:1fr 82px 1fr;gap:14px;align-items:center}.slot{background:linear-gradient(155deg,#182333,#101621);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:272px}.slotlabel{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:850}.movie{height:225px;margin-top:10px;border-radius:12px;overflow:hidden;position:relative;background:#202b3b;display:flex;align-items:flex-end}.movie img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.movie:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06080ef2,transparent 78%)}.movie .meta{position:relative;z-index:1;padding:14px;width:100%}.movie h3{font:25px Georgia,serif;margin:0 0 5px;text-shadow:0 2px 10px #000}.movie small{color:#e1e4e9;font-size:10px;letter-spacing:.5px}.empty{height:225px;margin-top:10px;border:1px dashed #45516a;border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px}.dicebox{text-align:center}.dice{width:65px;height:65px;border:1px solid #ffda9b;background:linear-gradient(145deg,#ffe0a0,#d58a40);border-radius:19px;font-size:32px;cursor:pointer;box-shadow:0 12px 30px #d58a4033}.dice:disabled{opacity:.3;cursor:not-allowed}.dicebox small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;font-weight:850;margin-top:9px}.controls{display:flex;justify-content:center;gap:9px;margin:16px 0;flex-wrap:wrap}.watchrow{display:flex;justify-content:center;align-items:center;gap:12px;margin:7px 0 21px}.watch{border:1px solid #3a4a61;background:#0b111b;border-radius:13px;padding:9px 18px;text-align:center;min-width:145px}.watch label{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:850}.watch strong{display:block;color:var(--teal);font-size:26px;font-variant-numeric:tabular-nums}.status{color:var(--muted);font-size:12px;max-width:270px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:15px}.panel{background:linear-gradient(155deg,#151e2d,#101621);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h3{font-size:15px;margin:0}.pill{background:#26364a;color:var(--teal);font-size:9px;letter-spacing:1px;padding:6px 9px;border-radius:30px;font-weight:850}.sub{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0 13px}.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{width:100%;background:#0b111b;border:1px solid #344158;border-radius:9px;padding:10px;color:white}.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:580px;overflow:auto;padding-right:3px}.person{display:flex;align-items:center;gap:9px;text-align:left;background:#1b2638;border:1px solid #2e3b51;color:white;border-radius:11px;padding:8px;cursor:pointer;min-width:0}.person:hover,.film:hover{border-color:var(--gold);transform:translateY(-1px)}.person img{width:42px;height:55px;object-fit:cover;border-radius:6px;background:#344158}.person b{font-size:11px;display:block;line-height:1.25}.person small{display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.2}.trail{display:flex;flex-direction:column;gap:8px}.trailitem{display:flex;gap:9px;align-items:center}.trailitem img{width:37px;height:52px;object-fit:cover;border-radius:5px;background:#344158}.trailitem b{font-size:11px;display:block}.trailitem small{color:var(--muted);font-size:9px}.trailnum{width:23px;height:23px;flex:none;border-radius:50%;background:#2b394e;color:var(--gold);display:grid;place-items:center;font-size:10px;font-weight:900}.notice{background:#2d261b;border:1px solid #7a613a;color:#f1d49c;border-radius:10px;padding:11px;font-size:10px;line-height:1.5;margin-top:15px}.overlay{display:none;position:fixed;inset:0;background:#02040bdc;z-index:9;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.modal{width:min(780px,100%);max-height:88vh;overflow:auto;background:#141d2c;border:1px solid #3a4961;border-radius:18px;padding:18px}.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.modalhead h3{font:25px Georgia,serif;margin:2px 0}.profile{display:flex;gap:12px;align-items:center;margin:13px 0}.profile img{width:65px;height:85px;object-fit:cover;border-radius:8px;background:#2c3a50}.profile p{font-size:11px;color:var(--muted);line-height:1.5}.close{border:0;border-radius:9px;background:#2a374b;color:white;font-size:20px;width:34px;height:34px;cursor:pointer}.films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.film{background:#1b2638;border:1px solid #2e3b51;border-radius:10px;overflow:hidden;text-align:left;color:white;cursor:pointer;padding:0;transition:.15s}.film img{width:100%;height:145px;object-fit:cover;background:#344158;display:block}.film div{padding:8px}.film b{display:block;font-size:11px;line-height:1.3}.film small{font-size:9px;color:var(--muted)}.emptymsg{padding:28px;text-align:center;color:var(--muted);font-size:12px}.win{text-align:center;padding:18px}.win h2{font:38px Georgia,serif;margin:6px}.win p{color:var(--muted)}.win strong{color:var(--teal);font-size:24px}.attribution{color:#778399;font-size:10px;line-height:1.6;text-align:center;margin-top:24px}.link{color:var(--gold);text-decoration:none}.err{color:#ffaaa4;font-size:11px;margin-top:7px}.solution{display:flex;flex-direction:column;gap:9px;margin:14px 0}.solnode{display:flex;align-items:center;gap:11px;background:#1b2638;border:1px solid #344258;border-radius:12px;padding:9px}.solnode img{width:48px;height:66px;object-fit:cover;border-radius:6px;background:#344158}.solnode .avatar{width:48px;height:66px;border-radius:6px;background:#344158;display:grid;place-items:center;font-size:24px}.solnode b{display:block;font-size:12px}.solnode small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.arrow{text-align:center;color:var(--gold);font-size:19px;line-height:12px}.roast{font:italic 20px Georgia,serif;color:#ffd38e;text-align:center;padding:13px 8px}.attribution a{color:var(--gold)}
-@media(max-width:760px){.wrap{padding:16px 11px 36px}.arena{grid-template-columns:1fr 48px 1fr;gap:6px}.slot{padding:8px;min-height:205px}.movie,.empty{height:165px}.movie h3{font-size:18px}.movie .meta{padding:9px}.dice{width:46px;height:46px;font-size:25px;border-radius:13px}.layout{grid-template-columns:1fr}.people{grid-template-columns:repeat(2,minmax(0,1fr));max-height:480px}.films{grid-template-columns:repeat(2,minmax(0,1fr))}.film img{height:135px}.tag{display:none}.setup{margin-bottom:14px}.watchrow{flex-wrap:wrap}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="mark">🎞</div><div><div class="eyebrow">THE MOVIE LINK GAME</div><h1>KOLLYWOOD CONNECTION</h1></div></div><div class="tag">Tamil first · Indian & World cinema next</div></header>
-<section class="hero"><h2>Two films. One <em>cinematic chain.</em></h2><p>Start in Kollywood. Find your way to a movie the world knows.</p><section class="setup"><div class="txt"><strong>Movie database connected</strong><small>Secure TMDB connection active through the Kollywood API. No player token required.</small></div><span class="pill">CONNECTED</span></section>
+:root{--bg:#090b11;--panel:#141c29;--line:#344258;--text:#f7f1e7;--muted:#aab4c3;--gold:#f4bd67;--teal:#70d6c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#34405a,#111827 42%,#080a10 82%);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1240px;margin:auto;padding:22px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffe0a0,#d78a3e);display:grid;place-items:center;color:#17131a;font-size:24px}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:850}
+h1{font-size:18px;margin:3px 0}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:30px}
+.hero{text-align:center;padding:26px 0 19px}
+.hero h2{font:500 clamp(31px,5vw,52px)/1.05 Georgia,serif;margin:0}
+.hero h2 em{color:var(--gold)}
+.hero p{font-size:13px;color:var(--muted)}
+.setup,.panel,.slot{background:linear-gradient(155deg,#182333,#101621);border:1px solid var(--line);border-radius:17px;padding:15px}
+.setup{max-width:760px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:center}
+.setup small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.pill{background:#26364a;color:var(--teal);font-size:9px;letter-spacing:1px;padding:6px 9px;border-radius:30px;font-weight:850}
+.arena{display:grid;grid-template-columns:1fr 82px 1fr;gap:14px;align-items:center}
+.slot{min-height:270px}
+.slotlabel{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:850}
+.movie,.empty{height:225px;margin-top:10px;border-radius:12px;overflow:hidden;position:relative;background:#202b3b}
+.movie img{width:100%;height:100%;object-fit:cover;position:absolute}
+.movie:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06080ef2,transparent 78%)}
+.meta{position:absolute;bottom:0;z-index:1;padding:14px}
+.meta h3{font:25px Georgia,serif;margin:0 0 5px}
+.meta small{font-size:10px}
+.empty{border:1px dashed #45516a;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px}
+.dicebox{text-align:center}
+.dice{width:65px;height:65px;border:1px solid #ffda9b;background:linear-gradient(145deg,#ffe0a0,#d58a40);border-radius:19px;font-size:32px;cursor:pointer}
+.btn{border:1px solid var(--line);background:#202b3d;color:var(--text);padding:11px 15px;border-radius:10px;font-weight:750;cursor:pointer}
+.primary{background:var(--gold);color:#20180e}
+.quit{background:#482326;border-color:#9e4549}
+button:disabled{opacity:.35;cursor:not-allowed}
+.controls{display:flex;justify-content:center;gap:9px;margin:16px 0;flex-wrap:wrap}
+.watchrow{display:flex;justify-content:center;align-items:center;gap:12px;margin:7px 0 21px}
+.watch{border:1px solid #3a4a61;background:#0b111b;border-radius:13px;padding:9px 18px;text-align:center}
+.watch label{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.watch strong{display:block;color:var(--teal);font-size:26px}
+.status,.sub{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:1.55fr .75fr;gap:15px}
+.panel{min-width:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center}
+.panel h3{font-size:15px;margin:0}
+.toolbar{display:flex;gap:8px;margin-bottom:12px}
+input{width:100%;background:#0b111b;border:1px solid #344158;border-radius:9px;padding:10px;color:white}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:580px;overflow:auto}
+.person{display:flex;align-items:center;gap:9px;text-align:left;background:#1b2638;border:1px solid #2e3b51;color:white;border-radius:11px;padding:8px;cursor:pointer;min-width:0}
+.person img{width:42px;height:55px;object-fit:cover;border-radius:6px}
+.person b,.trailitem b{font-size:11px;display:block}
+.person small,.trailitem small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.emptymsg{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.trail{display:flex;flex-direction:column;gap:8px}
+.trailitem{display:flex;gap:9px;align-items:center}
+.trailitem img{width:37px;height:52px;object-fit:cover;border-radius:5px}
+.trailnum{width:23px;height:23px;flex:none;border-radius:50%;background:#2b394e;color:var(--gold);display:grid;place-items:center;font-size:10px}
+.notice{background:#2d261b;border:1px solid #7a613a;color:#f1d49c;border-radius:10px;padding:11px;font-size:10px;line-height:1.5;margin-top:15px}
+.overlay{display:none;position:fixed;inset:0;background:#02040bdc;z-index:9;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{width:min(780px,100%);max-height:88vh;overflow:auto;background:#141d2c;border:1px solid #3a4961;border-radius:18px;padding:18px}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;border-radius:9px;background:#2a374b;color:white;font-size:20px;width:34px;height:34px;cursor:pointer}
+.films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.film{background:#1b2638;border:1px solid #2e3b51;border-radius:10px;overflow:hidden;text-align:left;color:white;cursor:pointer;padding:0}
+.film img{width:100%;height:145px;object-fit:cover;display:block}
+.film div{padding:8px}
+.film b{display:block;font-size:11px}
+.film small{font-size:9px;color:var(--muted)}
+.profile{display:flex;gap:12px;align-items:center;margin:13px 0}
+.profile img{width:65px;height:85px;object-fit:cover;border-radius:8px}
+.roast{font:italic 20px Georgia,serif;color:#ffd38e;text-align:center;padding:13px}
+.solution{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+.solnode{display:flex;align-items:center;gap:11px;background:#1b2638;border:1px solid #344258;border-radius:12px;padding:9px}
+.solnode img{width:48px;height:66px;object-fit:cover;border-radius:6px}
+.attribution{color:#778399;font-size:10px;text-align:center;margin-top:24px}
+.link{color:var(--gold)}
+@media(max-width:760px){.arena{grid-template-columns:1fr 48px 1fr;gap:6px}.slot{padding:8px;min-height:205px}.movie,.empty{height:165px}.meta h3{font-size:18px}.dice{width:46px;height:46px;font-size:25px}.layout{grid-template-columns:1fr}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.films{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="brand"><div class="mark">🎞</div><div><div class="eyebrow">THE MOVIE LINK GAME</div><h1>KOLLYWOOD CONNECTION</h1></div></div>
+<div class="tag">Tamil first · Indian & World cinema next</div>
+</header>
 
-<section class="arena"><div class="slot"><div class="slotlabel">01 / KOLLYWOOD START</div><div id="posterA" class="empty">🎲<br>Roll for a popular Tamil film</div></div><div class="dicebox"><button id="dice" class="dice" disabled>⚄</button><small>ROLL DICE</small></div><div class="slot"><div class="slotlabel">02 / THE WORLDWIDE TWIST</div><div id="posterB" class="empty">🌍<br>Your mystery destination awaits</div></div></section>
-<div class="controls"><button id="start" class="btn primary" disabled>Start connecting →</button><button id="quit" class="btn quit" disabled>🏳 I QUIT</button><button id="reset" class="btn">↻ New game</button></div>
-<div class="watchrow"><div class="watch"><label>ELAPSED TIME</label><strong id="clock">00:00.0</strong></div><div id="status" class="status">Connect TMDB to enter the movie universe.</div></div>
-<section class="layout"><div class="panel"><div class="panelhead"><h3 id="currentTitle">Your connection journey</h3><span class="pill" id="state">NOT STARTED</span></div><p class="sub" id="instruction">Your starting Tamil film's available cast and crew will appear here. Pick a person, explore their filmography and continue.</p><div class="toolbar"><input id="peopleSearch" placeholder="Search cast and crew…" disabled></div><div id="people" class="emptymsg">Waiting for the first movie.</div></div>
-<aside class="panel"><div class="panelhead"><h3>Connection trail</h3><span class="pill" id="moves">0 MOVES</span></div><p class="sub">Every person and film in your route is recorded here.</p><div id="trail" class="emptymsg">Your route will appear here.</div><div class="notice"><b>THE RULES</b><br>• First draw is always a popular Tamil movie.<br>• Destination favours famous Indian and international films.<br>• Actors and all available crew credits can connect films.<br>• No countdown. Your stopwatch runs until you win or quit.</div></aside></section>
-<div class="attribution">Movie metadata and images provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> · <a href="https://www.imdb.com" target="_blank" rel="noopener">IMDb</a></div>
+<section class="hero">
+<h2>Two films. One <em>cinematic chain.</em></h2>
+<p>Start in Kollywood. Find your way to a movie the world knows.</p>
+<section class="setup"><div><strong>Movie database connected</strong><small>Secure TMDB connection active through Kollywood API. No player token required.</small></div><span class="pill">CONNECTED</span></section>
+</section>
+
+<section class="arena">
+<div class="slot"><div class="slotlabel">01 / KOLLYWOOD START</div><div id="posterA" class="empty">🎲<br>Roll for a popular Tamil film</div></div>
+<div class="dicebox"><button id="dice" class="dice">⚄</button><small>ROLL DICE</small></div>
+<div class="slot"><div class="slotlabel">02 / WORLDWIDE TWIST</div><div id="posterB" class="empty">🌍<br>Your mystery destination awaits</div></div>
+</section>
+
+<div class="controls">
+<button id="start" class="btn primary" disabled>Start connecting →</button>
+<button id="quit" class="btn quit" disabled>🏳 I QUIT</button>
+<button id="reset" class="btn">↻ New game</button>
+</div>
+
+<div class="watchrow">
+<div class="watch"><label>ELAPSED TIME</label><strong id="clock">00:00.0</strong></div>
+<div id="status" class="status">Roll once for Kollywood, then again for the mystery destination.</div>
+</div>
+
+<section class="layout">
+<div class="panel">
+<div class="panelhead"><h3 id="currentTitle">Your connection journey</h3><span class="pill" id="state">NOT STARTED</span></div>
+<p class="sub" id="instruction">Pick a person from the cast and crew to continue the connection.</p>
+<div class="toolbar"><input id="peopleSearch" placeholder="Search cast and crew…" disabled></div>
+<div id="people" class="emptymsg">Waiting for the first movie.</div>
+</div>
+<aside class="panel">
+<div class="panelhead"><h3>Connection trail</h3><span class="pill" id="moves">0 MOVES</span></div>
+<p class="sub">Every person and film in your route is recorded here.</p>
+<div id="trail" class="emptymsg">Your route will appear here.</div>
+<div class="notice"><b>THE RULES</b><br>• First draw is a Tamil movie.<br>• Destination is a famous Indian or international movie.<br>• Actors and available crew credits can connect films.<br>• No countdown. Your stopwatch runs until you win or quit.</div>
+</aside>
+</section>
+<div class="attribution">Movie metadata and images provided by TMDB. This product is not endorsed or certified by TMDB. <a class="link" href="https://www.themoviedb.org" target="_blank">TMDB</a></div>
 </main>
-<div class="overlay" id="overlay"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalEyebrow">PERSON FILMOGRAPHY</div><h3 id="modalTitle">Select a movie</h3></div><button id="close" class="close">×</button></div><div class="profile" id="profile"></div><p class="sub" id="modalSub">Choose a film to continue the connection.</p><div class="toolbar"><input id="filmSearch" placeholder="Search this filmography…"></div><div id="films" class="films"></div></div></div>
-<div class="overlay" id="quitOverlay"><div class="modal"><div class="modalhead"><div><div class="eyebrow">THE REVEAL</div><h3>Giving up already?</h3></div><button id="quitClose" class="close">×</button></div><div class="roast" id="roast">Dei, konjam yosichu paarunga! 😂</div><p class="sub" id="solutionStatus">Finding a connection between the two films…</p><div id="solution" class="solution"></div><div class="controls"><button class="btn primary" id="playAgain">Run it back ↻</button></div></div></div>
-<script>
-const API='https://kollywood-api-2026.mrgowtham2107.workers.dev',IMG='https://image.tmdb.org/t/p/';let token='proxy',first=null,target=null,current=null,started=false,finished=false,startAt=0,tick=null,trail=[],moves=0,personCache=new Map(),movieCache=new Map(),modalFilms=[];
-const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),img=(p,size='w185')=>p?IMG+size+p:'',year=d=>(d||'').slice(0,4)||'Year unknown',title=m=>m.title||m.original_title||m.name||'Untitled';
-async function api(path){let r=await fetch(API+'/3'+path);if(!r.ok)throw Error('TMDB error '+r.status);return r.json()}{let r=await fetch(API+'/3'+path);if(!r.ok)throw Error('TMDB error '+r.status);return r.json()}
-function setStatus(s){$('status').textContent=s}function fmt(ms){let t=ms/1000;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10)%10}`}function startClock(){startAt=performance.now();tick=setInterval(()=>$('clock').textContent=fmt(performance.now()-startAt),100)}
-function poster(el,m){el.className='movie';el.innerHTML=(m.poster_path?`<img src="${img(m.poster_path,'w500')}" alt="${esc(title(m))} poster">`:'')+`<div class="meta"><h3>${esc(title(m))}</h3><small>${year(m.release_date)} · ${esc(m.original_language||'')} · <a class="link" href="https://www.themoviedb.org/movie/${m.id}" target="_blank" rel="noopener">TMDB ↗</a></small></div>`}
-function draw(m,id){poster($(id),m)}
-// Curated popular Tamil cinema seed list. Search results are checked for Tamil language, poster and meaningful vote volume.
-const TAMIL_SEEDS=['Ghilli','Thuppakki','Enthiran','Vikram','Leo','Jailer','Anniyan','Ponniyin Selvan: I','Kaithi','Master','96','Vaaranam Aayiram','Chandramukhi','Padayappa','Vikram Vedha','Asuran','Mersal','Petta','Love Today','Ratsasan'];
-const WORLD_SEEDS=['Jurassic Park','The Dark Knight','Inception','Titanic','Avatar','Avengers: Endgame','Interstellar','The Lion King','Harry Potter and the Philosopher\'s Stone','The Matrix','Gladiator','The Godfather','Oppenheimer','Jaws','3 Idiots','RRR','Baahubali 2: The Conclusion','K.G.F: Chapter 2','Kantara','Pushpa: The Rise'];
-async function searchTitle(q){let d=await api('/search/movie?include_adult=false&language=en-US&page=1&query='+encodeURIComponent(q));return (d.results||[]).filter(m=>m.poster_path&&m.release_date)}
-async function curatedPool(seeds,kind){let found=[];for(let i=0;i<seeds.length;i+=5){let batch=await Promise.all(seeds.slice(i,i+5).map(searchTitle));batch.forEach((arr,j)=>{let q=seeds[i+j].toLowerCase(),m=arr.find(x=>{let nm=title(x).toLowerCase();let lang=x.original_language;return kind==='ta'?lang==='ta'&&x.vote_count>=35&&x.popularity>=2:x.vote_count>=250&&x.popularity>=5&&(nm===q||nm.includes(q)||q.includes(nm))});if(m)found.push(m)})}let map=new Map();found.forEach(m=>map.set(m.id,m));return [...map.values()]}
-async function popularTamil(exclude=[]){let pool=await curatedPool(TAMIL_SEEDS,'ta');pool=pool.filter(m=>!exclude.includes(m.id));if(pool.length<5){let d=await api('/discover/movie?include_adult=false&include_video=false&language=en-US&sort_by=vote_count.desc&vote_count.gte=100&with_original_language=ta&with_poster=true&page=1');pool.push(...(d.results||[]).filter(m=>m.poster_path&&!exclude.includes(m.id)))}pool=[...new Map(pool.map(m=>[m.id,m])).values()];if(!pool.length)throw Error('Could not load popular Tamil films. Check your TMDB connection.');return pool[Math.floor(Math.random()*pool.length)]}
-async function popularDestination(exclude=[]){let pool=await curatedPool(WORLD_SEEDS,'world');let pages=await Promise.all([1,2,3].map(p=>api(`/movie/popular?language=en-US&page=${p}`)));pages.forEach(d=>pool.push(...(d.results||[]).filter(m=>m.poster_path&&m.vote_count>=1500&&m.popularity>=12)));pool=[...new Map(pool.filter(m=>!exclude.includes(m.id)).map(m=>[m.id,m])).values()];if(!pool.length)throw Error('Could not load popular destination films. Try again.');return pool[Math.floor(Math.random()*pool.length)]}
-async function credits(id){if(!movieCache.has('c'+id))movieCache.set('c'+id,api(`/movie/${id}/credits?language=en-US`));return movieCache.get('c'+id)}function peopleIds(c){return new Set([...(c.cast||[]),...(c.crew||[])].map(p=>p.id))}
-async function roll(){if(!token||started)return;try{$('dice').disabled=true;if(!first){setStatus('Picking a recognisable Tamil film…');first=await popularTamil();draw(first,'posterA');setStatus('Kollywood is locked in. Roll again for the worldwide mystery.');$('dice').disabled=false;return}setStatus('Finding a famous Indian or international destination…');let chosen=null;for(let i=0;i<5;i++){let m=await popularDestination([first.id]);if(m.id!==first.id){chosen=m;break}}if(!chosen)throw Error('Could not find a different destination. Roll again.');target=chosen;draw(target,'posterB');$('start').disabled=false;$('dice').disabled=true;setStatus('A Kollywood-to-world-cinema challenge is ready!')}catch(e){setStatus(e.message);$('dice').disabled=false}}
-function reset(){clearInterval(tick);first=target=current=null;started=finished=false;trail=[];moves=0;$('clock').textContent='00:00.0';$('posterA').className='empty';$('posterA').innerHTML='🎲<br>Roll for a popular Tamil film';$('posterB').className='empty';$('posterB').innerHTML='🌍<br>Your mystery destination awaits';$('dice').disabled=false;;$('start').disabled=true;$('quit').disabled=true;$('currentTitle').textContent='Your connection journey';$('state').textContent='NOT STARTED';$('instruction').textContent="Your starting Tamil film's available cast and crew will appear here. Pick a person, explore their filmography and continue.";$('people').className='emptymsg';$('people').textContent='Waiting for the first movie.';$('peopleSearch').disabled=true;$('peopleSearch').value='';$('trail').className='emptymsg';$('trail').textContent='Your route will appear here.';$('moves').textContent='0 MOVES';$('overlay').classList.remove('show');$('quitOverlay').classList.remove('show');setStatus('Roll once for Kollywood, then again for the mystery destination.')}
-function personCard(p,dept){let im=p.profile_path?`<img src="${img(p.profile_path)}" loading="lazy" alt="">`:'<span class="avatar">✦</span>';let job=dept==='cast'?(p.character||'Cast'):(p.job||'Crew');return `<button class="person" data-person="${p.id}" data-name="${esc(p.name)}">${im}<span style="min-width:0"><b>${esc(p.name)}</b><small>${esc(job)}</small></span></button>`}
-async function showMovie(m){current=m;$('currentTitle').textContent=title(m);$('state').textContent='IN PROGRESS';$('instruction').textContent=`Available cast and crew credits for ${title(m)}. Choose any person to explore their filmography.`;$('people').className='people';$('people').innerHTML='<div class="emptymsg">Loading credits…</div>';$('peopleSearch').disabled=false;try{let c=await credits(m.id),all=[...(c.cast||[]).map(p=>({...p,_dept:'cast'})),...(c.crew||[]).map(p=>({...p,_dept:'crew'}))];all.sort((a,b)=>a._dept===b._dept?0:a._dept==='cast'?-1:1);$('people').innerHTML=all.map(p=>personCard(p,p._dept)).join('')||'<div class="emptymsg">No credits found.</div>';document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>openPerson(+b.dataset.person,b.dataset.name));$('peopleSearch').oninput=filterPeople}catch(e){$('people').className='emptymsg';$('people').textContent=e.message}}
-function filterPeople(){let q=$('peopleSearch').value.toLowerCase();document.querySelectorAll('.person').forEach(b=>b.style.display=b.innerText.toLowerCase().includes(q)?'flex':'none')}
-async function openPerson(id,name){$('overlay').classList.add('show');$('modalEyebrow').textContent='PERSON FILMOGRAPHY';$('modalTitle').textContent=name;$('modalSub').textContent='Loading available movie credits…';$('profile').innerHTML='';$('films').innerHTML='<div class="emptymsg">Loading filmography…</div>';try{let data=personCache.get(id);if(!data){data=await api(`/person/${id}/movie_credits?language=en-US`);personCache.set(id,data)}let p=await api(`/person/${id}?language=en-US`).catch(()=>({}));$('profile').innerHTML=`${p.profile_path?`<img src="${img(p.profile_path,'w185')}" alt="${esc(name)}">`:''}<p>${esc(p.known_for_department||'Cast & crew')}<br><a class="link" href="https://www.themoviedb.org/person/${id}" target="_blank" rel="noopener">TMDB profile ↗</a></p>`;let all=[...(data.cast||[]).map(x=>({...x,_role:x.character||'Cast'})),...(data.crew||[]).map(x=>({...x,_role:x.job||'Crew'}))],unique=new Map();all.forEach(m=>{let old=unique.get(m.id);if(!old||(!old.poster_path&&m.poster_path))unique.set(m.id,m)});modalFilms=[...unique.values()].sort((a,b)=>(b.release_date||'').localeCompare(a.release_date||''));$('modalSub').textContent=`${modalFilms.length} available movie credits. Pick one to continue.`;renderFilms();$('filmSearch').value='';$('filmSearch').oninput=renderFilms}catch(e){$('films').innerHTML=`<div class="emptymsg">${esc(e.message)}</div>`}}
-function renderFilms(){let q=$('filmSearch').value.toLowerCase(),list=modalFilms.filter(m=>(title(m)).toLowerCase().includes(q));$('films').innerHTML=list.map(m=>`<button class="film" data-film="${m.id}">${m.poster_path?`<img loading="lazy" src="${img(m.poster_path,'w342')}" alt="${esc(title(m))} poster">`:'<div style="height:145px;display:grid;place-items:center">🎬</div>'}<div><b>${esc(title(m))}</b><small>${year(m.release_date)} · ${esc(m._role)}</small></div></button>`).join('')||'<div class="emptymsg">No matching films found.</div>';document.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>chooseFilm(+b.dataset.film))}
-async function chooseFilm(id){let m=modalFilms.find(x=>x.id===id);if(!m)return;if(id===current.id){setStatus('Already on this film. Pick another connection.');return}let person=$('modalTitle').textContent;moves++;trail.push({type:'person',title:person});trail.push({type:'movie',title:title(m),year:year(m.release_date),poster:m.poster_path,id:m.id});renderTrail();$('overlay').classList.remove('show');if(id===target.id){current=m;win();return}try{let full=await api(`/movie/${id}?language=en-US`);current={...m,...full};await showMovie(current);setStatus(`Now exploring ${title(current)}. Keep connecting!`)}catch(e){setStatus(e.message)}}
-function renderTrail(){$('moves').textContent=moves+' MOVES';$('trail').className='trail';$('trail').innerHTML=trail.map((x,i)=>x.type==='person'?`<div class="trailitem"><div class="trailnum">${i+1}</div><div><b>${esc(x.title)}</b><small>Selected connection</small></div></div>`:`<div class="trailitem"><div class="trailnum">${i+1}</div>${x.poster?`<img src="${img(x.poster)}" alt="">`:'<div class="trailnum">🎬</div>'}<div><b>${esc(x.title)}</b><small>${esc(x.year)}</small></div></div>`).join('')}
-function win(){finished=true;clearInterval(tick);let elapsed=performance.now()-startAt;$('clock').textContent=fmt(elapsed);$('state').textContent='CONNECTED';$('quit').disabled=true;$('people').className='emptymsg';$('people').innerHTML=`<div class="win"><div style="font-size:48px">🏆</div><h2>Connection made!</h2><p>${esc(title(first))} → ${esc(title(target))}</p><strong>${fmt(elapsed)}</strong><p>${moves} moves. That's cinema knowledge!</p><button class="btn primary" onclick="reset()">Play again</button></div>`;$('instruction').textContent='Destination reached. Stopwatch stopped.';trail.push({type:'movie',title:title(target),year:year(target.release_date),poster:target.poster_path,id:target.id});renderTrail();setStatus('Destination reached. Stopwatch stopped!')}
-const roasts=['Dei, rendu padam connect panna mudiyalaya? 😂','Cinema knowledge loading… network problem pola! 😭','Interval-ku munnadiye surrender-aa, sir?','Google kooda help panna ready. Neenga dhaan quit panniteenga!','Thalaivar padam paathutu konjam confidence eduthukonga!'];
-// Bounded breadth-first search: movie -> credited person -> film. Search a limited number of high-profile credits per level to avoid hammering TMDB.
-async function findSolution(){let queue=[{movie:first,path:[{type:'movie',movie:first}]}],seenMovies=new Set([first.id]),maxDepth=3,checks=0;for(let depth=0;depth<maxDepth;depth++){let next=[];for(let node of queue){let c=await credits(node.movie.id);let crew=(c.crew||[]).filter(p=>['Directing','Writing','Production','Sound','Camera','Editing'].includes(p.department));let people=[...(c.cast||[]).slice(0,18),...crew.slice(0,12)];let uniq=[...new Map(people.map(p=>[p.id,p])).values()];for(let person of uniq){checks++;$('solutionStatus').textContent=`Searching credits and filmographies… (${checks} people checked)`;let data=personCache.get(person.id);if(!data){try{data=await api(`/person/${person.id}/movie_credits?language=en-US`);personCache.set(person.id,data)}catch{continue}}let movies=[...(data.cast||[]),...(data.crew||[])];let match=movies.find(x=>x.id===target.id);if(match){return [...node.path,{type:'person',person},{type:'movie',movie:target}]}for(let m of movies){if(!m.id||seenMovies.has(m.id)||!m.poster_path)continue;seenMovies.add(m.id);if(m.id===target.id)return [...node.path,{type:'person',person},{type:'movie',movie:target}];if(depth<maxDepth-1)next.push({movie:m,path:[...node.path,{type:'person',person},{type:'movie',movie:m}]})}}}queue=next.slice(0,18);if(!queue.length)break}return null}
-function renderSolution(path){if(!path){$('solutionStatus').textContent='I could not verify a short connection path from the credits currently available in TMDB. The game data may be incomplete. Try another round.';return}$('solutionStatus').textContent='One verified connection path found in TMDB credits:';$('solution').innerHTML=path.map((n,i)=>{if(n.type==='person')return `<div class="arrow">↓</div><div class="solnode"><div class="avatar">👤</div><div><b>${esc(n.person.name)}</b><small>${esc(n.person.known_for_department||'Cast / crew')}</small></div></div>`;let m=n.movie;return `${i?'<div class="arrow">↓</div>':''}<div class="solnode">${m.poster_path?`<img src="${img(m.poster_path,'w185')}" alt="">`:'<div class="avatar">🎬</div>'}<div><b>${esc(title(m))}</b><small>${year(m.release_date)} · Film</small></div></div>`}).join('')}
-async function quitGame(){if(!started||finished)return;finished=true;clearInterval(tick);$('state').textContent='GAVE UP';$('quit').disabled=true;$('quitOverlay').classList.add('show');$('roast').textContent=roasts[Math.floor(Math.random()*roasts.length)];$('solution').innerHTML='';$('solutionStatus').textContent='Looking for a verified connection path…';try{let path=await findSolution();renderSolution(path)}catch(e){$('solutionStatus').textContent='Could not complete the solution search. TMDB may be rate-limiting requests. '+e.message}}
 
-$('dice').onclick=roll;$('start').onclick=async()=>{if(!first||!target||started)return;started=true;$('quit').disabled=false;$('start').disabled=true;$('dice').disabled=true;startClock();setStatus('Stopwatch running. Find your first connection!');await showMovie(first)};$('quit').onclick=quitGame;$('reset').onclick=reset;$('playAgain').onclick=reset;$('close').onclick=()=>$('overlay').classList.remove('show');$('quitClose').onclick=()=>$('quitOverlay').classList.remove('show');$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')};$('quitOverlay').onclick=e=>{if(e.target===$('quitOverlay'))$('quitOverlay').classList.remove('show')};reset();
-</script></body></html>
+<div class="overlay" id="overlay"><div class="modal">
+<div class="modalhead"><div><div class="eyebrow">PERSON FILMOGRAPHY</div><h3 id="modalTitle">Select a movie</h3></div><button id="close" class="close">×</button></div>
+<div class="profile" id="profile"></div><p class="sub" id="modalSub">Choose a film to continue.</p>
+<div class="toolbar"><input id="filmSearch" placeholder="Search filmography…"></div>
+<div id="films" class="films"></div>
+</div></div>
+
+<div class="overlay" id="quitOverlay"><div class="modal">
+<div class="modalhead"><div><div class="eyebrow">THE REVEAL</div><h3>Giving up already?</h3></div><button id="quitClose" class="close">×</button></div>
+<div class="roast" id="roast"></div><p class="sub" id="solutionStatus"></p><div id="solution" class="solution"></div>
+<div class="controls"><button class="btn primary" id="playAgain">Run it back ↻</button></div>
+</div></div>
+
+<script>
+const API='https://kollywood-api-2026.mrgowtham2107.workers.dev';
+const IMG='https://image.tmdb.org/t/p/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(p,size='w185')=>p?IMG+size+p:'';
+const title=m=>m.title||m.original_title||m.name||'Untitled';
+const year=d=>(d||'').slice(0,4)||'Year unknown';
+
+let first=null,target=null,current=null,started=false,finished=false,startAt=0,tick=null,trail=[],moves=0,personCache=new Map(),movieCache=new Map(),modalFilms=[];
+
+async function api(path){
+ const response=await fetch(API+'/3'+path);
+ if(!response.ok)throw Error('TMDB error '+response.status);
+ return response.json();
+}
+
+function setStatus(s){$('status').textContent=s}
+function fmt(ms){let t=ms/1000;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10)%10}`}
+function startClock(){clearInterval(tick);startAt=performance.now();tick=setInterval(()=>$('clock').textContent=fmt(performance.now()-startAt),100)}
+function poster(el,m){el.className='movie';el.innerHTML=(m.poster_path?`<img src="${img(m.poster_path,'w500')}" alt="${esc(title(m))}">`:'')+`<div class="meta"><h3>${esc(title(m))}</h3><small>${year(m.release_date)} · ${esc(m.original_language||'')} · <a class="link" href="https://www.themoviedb.org/movie/${m.id}" target="_blank">TMDB ↗</a></small></div>`}
+
+const TAMIL=['Ghilli','Thuppakki','Enthiran','Vikram','Leo','Jailer','Anniyan','Ponniyin Selvan: I','Kaithi','Master','96','Vaaranam Aayiram','Chandramukhi','Padayappa','Vikram Vedha','Asuran','Mersal','Petta','Love Today','Ratsasan'];
+const WORLD=['Jurassic Park','The Dark Knight','Inception','Titanic','Avatar','Avengers: Endgame','Interstellar','The Lion King',"Harry Potter and the Philosopher's Stone",'The Matrix','Gladiator','The Godfather','Oppenheimer','Jaws','3 Idiots','RRR','Baahubali 2: The Conclusion','K.G.F: Chapter 2','Kantara','Pushpa: The Rise'];
+
+async function searchMovie(q){
+ const d=await api('/search/movie?include_adult=false&language=en-US&page=1&query='+encodeURIComponent(q));
+ return (d.results||[]).filter(m=>m.poster_path&&m.release_date);
+}
+
+async function chooseFromSeeds(seeds,kind){
+ let found=[];
+ for(let i=0;i<seeds.length;i+=5){
+  const batch=await Promise.all(seeds.slice(i,i+5).map(searchMovie));
+  batch.forEach((arr,j)=>{
+   const q=seeds[i+j].toLowerCase();
+   const m=arr.find(x=>{
+    const n=title(x).toLowerCase();
+    return kind==='ta'
+     ? x.original_language==='ta'&&x.vote_count>=35&&x.popularity>=2
+     : x.vote_count>=250&&x.popularity>=5&&(n===q||n.includes(q)||q.includes(n));
+   });
+   if(m)found.push(m);
+  });
+ }
+ return [...new Map(found.map(m=>[m.id,m])).values()];
+}
+
+async function popularTamil(){
+ let pool=await chooseFromSeeds(TAMIL,'ta');
+ if(pool.length<5){
+  const d=await api('/discover/movie?include_adult=false&include_video=false&language=en-US&sort_by=vote_count.desc&vote_count.gte=100&with_original_language=ta&page=1');
+  pool.push(...(d.results||[]).filter(m=>m.poster_path));
+ }
+ pool=[...new Map(pool.map(m=>[m.id,m])).values()];
+ if(!pool.length)throw Error('No Tamil films found. Please try again.');
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+
+async function popularDestination(){
+ let pool=await chooseFromSeeds(WORLD,'world');
+ const pages=await Promise.all([1,2,3].map(p=>api(`/movie/popular?language=en-US&page=${p}`)));
+ pages.forEach(d=>pool.push(...(d.results||[]).filter(m=>m.poster_path&&m.vote_count>=1500)));
+ pool=[...new Map(pool.filter(m=>m.id!==first.id).map(m=>[m.id,m])).values()];
+ if(!pool.length)throw Error('No destination found. Try again.');
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+
+async function roll(){
+ if(started||finished)return;
+ $('dice').disabled=true;
+ try{
+  if(!first){
+   setStatus('Picking a Tamil movie…');
+   first=await popularTamil();
+   poster($('posterA'),first);
+   setStatus('Tamil film selected! Roll again for the destination.');
+   $('dice').disabled=false;
+   return;
+  }
+  if(!target){
+   setStatus('Finding your destination…');
+   target=await popularDestination();
+   poster($('posterB'),target);
+   $('start').disabled=false;
+   setStatus('Challenge ready. Start connecting!');
+  }
+ }catch(e){
+  setStatus(e.message);
+  $('dice').disabled=false;
+ }
+}
+
+async function credits(id){
+ if(!movieCache.has(id))movieCache.set(id,api(`/movie/${id}/credits?language=en-US`));
+ return movieCache.get(id);
+}
+
+function reset(){
+ clearInterval(tick);
+ first=target=current=null;started=finished=false;trail=[];moves=0;
+ $('clock').textContent='00:00.0';
+ $('posterA').className='empty';$('posterA').innerHTML='🎲<br>Roll for a popular Tamil film';
+ $('posterB').className='empty';$('posterB').innerHTML='🌍<br>Your mystery destination awaits';
+ $('dice').disabled=false;$('start').disabled=true;$('quit').disabled=true;
+ $('currentTitle').textContent='Your connection journey';$('state').textContent='NOT STARTED';
+ $('instruction').textContent='Pick a person from the cast and crew to continue the connection.';
+ $('people').className='emptymsg';$('people').textContent='Waiting for the first movie.';
+ $('peopleSearch').disabled=true;$('peopleSearch').value='';
+ $('trail').className='emptymsg';$('trail').textContent='Your route will appear here.';
+ $('moves').textContent='0 MOVES';$('overlay').classList.remove('show');$('quitOverlay').classList.remove('show');
+ setStatus('Roll once for Kollywood, then again for the mystery destination.');
+}
+
+function personCard(p,dept){
+ const im=p.profile_path?`<img src="${img(p.profile_path)}" loading="lazy">`:'<span>✦</span>';
+ return `<button class="person" data-person="${p.id}" data-name="${esc(p.name)}">${im}<span><b>${esc(p.name)}</b><small>${esc(dept==='cast'?(p.character||'Cast'):(p.job||'Crew'))}</small></span></button>`;
+}
+
+async function showMovie(m){
+ current=m;$('currentTitle').textContent=title(m);$('state').textContent='IN PROGRESS';
+ $('instruction').textContent=`Available cast and crew credits for ${title(m)}. Choose a person.`;
+ $('people').className='people';$('people').textContent='Loading credits…';$('peopleSearch').disabled=false;
+ try{
+  const c=await credits(m.id);
+  const all=[...(c.cast||[]).map(p=>({...p,_dept:'cast'})),...(c.crew||[]).map(p=>({...p,_dept:'crew'}))];
+  all.sort((a,b)=>a._dept===b._dept?0:a._dept==='cast'?-1:1);
+  $('people').innerHTML=all.map(p=>personCard(p,p._dept)).join('')||'<div class="emptymsg">No credits found.</div>';
+  document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>openPerson(+b.dataset.person,b.dataset.name));
+  $('peopleSearch').oninput=()=>document.querySelectorAll('.person').forEach(b=>b.style.display=b.innerText.toLowerCase().includes($('peopleSearch').value.toLowerCase())?'flex':'none');
+ }catch(e){$('people').className='emptymsg';$('people').textContent=e.message}
+}
+
+async function openPerson(id,name){
+ $('overlay').classList.add('show');$('modalTitle').textContent=name;$('modalSub').textContent='Loading filmography…';$('films').innerHTML='Loading…';
+ try{
+  let data=personCache.get(id);
+  if(!data){data=await api(`/person/${id}/movie_credits?language=en-US`);personCache.set(id,data)}
+  const p=await api(`/person/${id}?language=en-US`).catch(()=>({}));
+  $('profile').innerHTML=`${p.profile_path?`<img src="${img(p.profile_path)}">`:''}<p>${esc(p.known_for_department||'Cast & crew')}</p>`;
+  const all=[...(data.cast||[]).map(m=>({...m,_role:m.character||'Cast'})),...(data.crew||[]).map(m=>({...m,_role:m.job||'Crew'}))];
+  const unique=new Map();all.forEach(m=>{if(!unique.has(m.id))unique.set(m.id,m)});
+  modalFilms=[...unique.values()].sort((a,b)=>(b.release_date||'').localeCompare(a.release_date||''));
+  $('modalSub').textContent=`${modalFilms.length} available film credits. Choose one.`;
+  $('filmSearch').value='';renderFilms();$('filmSearch').oninput=renderFilms;
+ }catch(e){$('films').textContent=e.message}
+}
+
+function renderFilms(){
+ const q=$('filmSearch').value.toLowerCase();
+ const list=modalFilms.filter(m=>title(m).toLowerCase().includes(q));
+ $('films').innerHTML=list.map(m=>`<button class="film" data-film="${m.id}">${m.poster_path?`<img src="${img(m.poster_path,'w342')}">`:'<div>🎬</div>'}<div><b>${esc(title(m))}</b><small>${year(m.release_date)} · ${esc(m._role)}</small></div></button>`).join('')||'<div class="emptymsg">No films found.</div>';
+ document.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>chooseFilm(+b.dataset.film));
+}
+
+async function chooseFilm(id){
+ const m=modalFilms.find(x=>x.id===id);if(!m||!current)return;
+ if(id===current.id){setStatus('Already on this film. Pick another.');return}
+ moves++;trail.push({type:'person',title:$('modalTitle').textContent},{type:'movie',title:title(m),year:year(m.release_date),poster:m.poster_path});
+ renderTrail();$('overlay').classList.remove('show');
+ if(id===target.id){current=m;win();return}
+ try{const full=await api(`/movie/${id}?language=en-US`);await showMovie({...m,...full});setStatus(`Now exploring ${title(m)}. Keep connecting!`)}
+ catch(e){setStatus(e.message)}
+}
+
+function renderTrail(){
+ $('moves').textContent=moves+' MOVES';$('trail').className='trail';
+ $('trail').innerHTML=trail.map((x,i)=>x.type==='person'
+ ?`<div class="trailitem"><div class="trailnum">${i+1}</div><div><b>${esc(x.title)}</b><small>Selected connection</small></div></div>`
+ :`<div class="trailitem"><div class="trailnum">${i+1}</div>${x.poster?`<img src="${img(x.poster)}">`:'🎬'}<div><b>${esc(x.title)}</b><small>${esc(x.year)}</small></div></div>`).join('');
+}
+
+function win(){
+ finished=true;clearInterval(tick);
+ const elapsed=performance.now()-startAt;$('clock').textContent=fmt(elapsed);
+ $('state').textContent='CONNECTED';$('quit').disabled=true;
+ $('people').className='emptymsg';
+ $('people').innerHTML=`<div style="text-align:center;padding:20px"><h2>🏆 Connection made!</h2><p>${esc(title(first))} → ${esc(title(target))}</p><h2>${fmt(elapsed)}</h2><p>${moves} moves!</p><button class="btn primary" onclick="reset()">Play again</button></div>`;
+ trail.push({type:'movie',title:title(target),year:year(target.release_date),poster:target.poster_path});renderTrail();
+ setStatus('Destination reached. Stopwatch stopped!');
+}
+
+const roasts=['Dei, rendu padam connect panna mudiyalaya? 😂','Cinema knowledge loading… network problem pola! 😭','Interval-ku munnadiye surrender-aa, sir?','Google kooda help panna ready. Neenga dhaan quit panniteenga!'];
+
+async function quitGame(){
+ if(!started||finished)return;
+ finished=true;clearInterval(tick);$('state').textContent='GAVE UP';$('quit').disabled=true;
+ $('quitOverlay').classList.add('show');$('roast').textContent=roasts[Math.floor(Math.random()*roasts.length)];
+ $('solutionStatus').textContent='Connection reveal is not available in this simplified version.';
+}
+
+function initialise(){
+ $('dice').onclick=roll;
+ $('start').onclick=async()=>{
+  if(!first||!target||started||finished)return;
+  started=true;$('quit').disabled=false;$('start').disabled=true;$('dice').disabled=true;
+  startClock();setStatus('Stopwatch running. Find your first connection!');
+  await showMovie(first);
+ };
+ $('quit').onclick=quitGame;$('reset').onclick=reset;$('playAgain').onclick=reset;
+ $('close').onclick=()=>$('overlay').classList.remove('show');
+ $('quitClose').onclick=()=>$('quitOverlay').classList.remove('show');
+ $('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')};
+ $('quitOverlay').onclick=e=>{if(e.target===$('quitOverlay'))$('quitOverlay').classList.remove('show')};
+ reset();
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialise);
+else initialise();
+</script>
+</body>
+</html>
